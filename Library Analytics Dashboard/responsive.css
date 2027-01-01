@@ -1,0 +1,16 @@
+@media (max-width: 768px) {
+    /* Hide desktop sidebar on smaller screens */
+    .desktop-sidebar {
+        display: none;
+    }
+    
+    /* Make tables card-like or fully scrollable on mobile */
+    .overflow-x-auto {
+        -webkit-overflow-scrolling: touch;
+    }
+    
+    /* Adjust padding for main content on mobile */
+    main {
+        padding: 1rem !important;
+    }
+}

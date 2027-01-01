@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Category Analysis</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link class="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body class="bg-gray-100 font-sans flex h-screen overflow-hidden">
+
+    <!-- SIDEBAR -->
+    <div class="w-64 bg-slate-800 text-white flex flex-col justify-between hidden md:flex">
+        <div>
+            <div class="p-5 text-xl font-bold border-b border-slate-700 flex items-center gap-3">
+                <i class="fa-solid fa-book-open text-emerald-400"></i>
+                <span>LibAnalytics</span>
+            </div>
+            <nav class="p-4 space-y-2">
+                <a href="index.html" class="flex items-center gap-3 px-4 py-3 text-gray-300 hover:bg-slate-700 rounded-lg hover:text-white transition">
+                    <i class="fa-solid fa-chart-pie w-5"></i> Dashboard
+                </a>
+                <a href="books.html" class="flex items-center gap-3 px-4 py-3 text-gray-300 hover:bg-slate-700 rounded-lg hover:text-white transition">
+                    <i class="fa-solid fa-book w-5"></i> Most Borrowed
+                </a>
+                <a href="students.html" class="flex items-center gap-3 px-4 py-3 text-gray-300 hover:bg-slate-700 rounded-lg hover:text-white transition">
+                    <i class="fa-solid fa-graduation-cap w-5"></i> Student Trends
+                </a>
+                <a href="fines.html" class="flex items-center gap-3 px-4 py-3 text-gray-300 hover:bg-slate-700 rounded-lg hover:text-white transition">
+                    <i class="fa-solid fa-receipt w-5"></i> Fine Collection
+                </a>
+                <a href="categories.html" class="flex items-center gap-3 px-4 py-3 bg-emerald-600 rounded-lg text-white font-medium">
+                    <i class="fa-solid fa-tags w-5"></i> Categories
+                </a>
+            </nav>
+        </div>
+        <div class="p-4 border-t border-slate-700 text-sm text-gray-400 text-center">&copy; 2026 Library Admin</div>
+    </div>
+
+    <!-- MAIN CONTENT -->
+    <div class="flex-1 flex flex-col overflow-y-auto">
+        <header class="bg-white shadow-sm px-6 py-4 flex justify-between items-center">
+            <h1 class="text-2xl font-bold text-gray-800">Category-wise Analysis</h1>
+        </header>
+
+        <main class="p-6 space-y-6">
+            <div class="bg-white p-6 rounded-xl shadow-xs border border-gray-200">
+                <h3 class="text-lg font-bold text-gray-800 mb-4">Total Books Available by Category</h3>
+                <div class="h-80"><canvas id="categoryRadarChart"></canvas></div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        const ctx = document.getElementById('categoryRadarChart').getContext('2d');
+        new Chart(ctx, {
+            type: 'radar',
+            data: {
+                labels: ['Computer Science', 'Mathematics', 'Fiction', 'Biography', 'History', 'Physics'],
+                datasets: [{
+                    label: 'Number of Books Available',
+                    data: [1200, 600, 850, 400, 300, 550],
+                    backgroundColor: 'rgba(59, 130, 246, 0.2)',
+                    borderColor: '#3b82f6',
+                    borderWidth: 2
+                }]
+            },
+            options: { responsive: true, maintainAspectRatio: false }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Library Analytics Dashboard</title>
+    <!-- Tailwind CSS CDN -->
+     <link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/responsive.css">
+<script src="js/script.js"></script>
+<script src="js/charts.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Chart.js CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body class="bg-gray-100 font-sans flex h-screen overflow-hidden">
+
+    <!-- SIDEBAR NAVIGATION -->
+    <div class="w-64 bg-slate-800 text-white flex flex-col justify-between hidden md:flex">
+        <div>
+            <div class="p-5 text-xl font-bold border-b border-slate-700 flex items-center gap-3">
+                <i class="fa-solid fa-book-open text-emerald-400"></i>
+                <span>LibAnalytics</span>
+            </div>
+            <nav class="p-4 space-y-2">
+                <a href="index.html" class="flex items-center gap-3 px-4 py-3 bg-emerald-600 rounded-lg text-white font-medium">
+                    <i class="fa-solid fa-chart-pie w-5"></i> Dashboard
+                </a>
+                <a href="books.html" class="flex items-center gap-3 px-4 py-3 hover:bg-slate-700 rounded-lg text-gray-300 hover:text-white transition">
+                    <i class="fa-solid fa-book w-5"></i> Most Borrowed
+                </a>
+                <a href="students.html" class="flex items-center gap-3 px-4 py-3 hover:bg-slate-700 rounded-lg text-gray-300 hover:text-white transition">
+                    <i class="fa-solid fa-graduation-cap w-5"></i> Student Trends
+                </a>
+                <a href="fines.html" class="flex items-center gap-3 px-4 py-3 hover:bg-slate-700 rounded-lg text-gray-300 hover:text-white transition">
+                    <i class="fa-solid fa-receipt w-5"></i> Fine Collection
+                </a>
+                <a href="categories.html" class="flex items-center gap-3 px-4 py-3 hover:bg-slate-700 rounded-lg text-gray-300 hover:text-white transition">
+                    <i class="fa-solid fa-tags w-5"></i> Categories
+                </a>
+            </nav>
+        </div>
+        <div class="p-4 border-t border-slate-700 text-sm text-gray-400 text-center">
+            &copy; 2026 Library Admin
+        </div>
+    </div>
+
+    <!-- MAIN CONTENT AREA -->
+    <div class="flex-1 flex flex-col overflow-y-auto">
+        <!-- Top Navbar -->
+        <header class="bg-white shadow-sm px-6 py-4 flex justify-between items-center">
+            <h1 class="text-2xl font-bold text-gray-800">Library Overview</h1>
+            <div class="flex items-center gap-4">
+                <span class="text-gray-600 font-medium">Admin Panel</span>
+                <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100&auto=format&fit=crop&q=60" alt="Profile" class="w-9 h-9 rounded-full object-cover">
+            </div>
+        </header>
+
+        <!-- Main Dashboard Body -->
+        <main class="p-6 space-y-6">
+            
+            <!-- KPI CARDS -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Card 1 -->
+                <div class="bg-white p-6 rounded-xl shadow-xs border border-gray-200 flex items-center justify-between">
+                    <div>
+                        <p class="text-sm font-medium text-gray-500 uppercase">Total Books</p>
+                        <p class="text-3xl font-bold text-gray-800 mt-1">24,520</p>
+                    </div>
+                    <div class="p-4 bg-blue-50 text-blue-600 rounded-lg"><i class="fa-solid fa-book text-xl"></i></div>
+                </div>
+                <!-- Card 2 -->
+                <div class="bg-white p-6 rounded-xl shadow-xs border border-gray-200 flex items-center justify-between">
+                    <div>
+                        <p class="text-sm font-medium text-gray-500 uppercase">Active Borrowers</p>
+                        <p class="text-3xl font-bold text-gray-800 mt-1">1,840</p>
+                    </div>
+                    <div class="p-4 bg-emerald-50 text-emerald-600 rounded-lg"><i class="fa-solid fa-users text-xl"></i></div>
+                </div>
+                <!-- Card 3 -->
+                <div class="bg-white p-6 rounded-xl shadow-xs border border-gray-200 flex items-center justify-between">
+                    <div>
+                        <p class="text-sm font-medium text-gray-500 uppercase">Books Issued Today</p>
+                        <p class="text-3xl font-bold text-gray-800 mt-1">142</p>
+                    </div>
+                    <div class="p-4 bg-amber-50 text-amber-600 rounded-lg"><i class="fa-solid fa-bookmark text-xl"></i></div>
+                </div>
+                <!-- Card 4 -->
+                <div class="bg-white p-6 rounded-xl shadow-xs border border-gray-200 flex items-center justify-between">
+                    <div>
+                        <p class="text-sm font-medium text-gray-500 uppercase">Pending Fines</p>
+                        <p class="text-3xl font-bold text-gray-800 mt-1">₹12,450</p>
+                    </div>
+                    <div class="p-4 bg-rose-50 text-rose-600 rounded-lg"><i class="fa-solid fa-indian-rupee-sign text-xl"></i></div>
+                </div>
+            </div>
+
+            <!-- CHARTS SECTION -->
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                <!-- Line Chart (Weekly Analytics) -->
+                <div class="bg-white p-6 rounded-xl shadow-xs border border-gray-200 lg:col-span-2">
+                    <h3 class="text-lg font-bold text-gray-800 mb-4">Weekly Book Circulation</h3>
+                    <div class="h-64">
+                        <canvas id="circulationChart"></canvas>
+                    </div>
+                </div>
+                <!-- Pie Chart (Category Breakdown) -->
+                <div class="bg-white p-6 rounded-xl shadow-xs border border-gray-200">
+                    <h3 class="text-lg font-bold text-gray-800 mb-4">Popular Genres</h3>
+                    <div class="h-64 flex justify-center">
+                        <canvas id="genreChart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <!-- RECENT TRANSACTIONS TABLE -->
+            <div class="bg-white rounded-xl shadow-xs border border-gray-200 overflow-hidden">
+                <div class="px-6 py-4 border-b border-gray-200">
+                    <h3 class="text-lg font-bold text-gray-800">Recent Book Issues</h3>
+                </div>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="bg-gray-50 text-gray-600 text-sm font-semibold uppercase border-b border-gray-200">
+                                <th class="px-6 py-3">Student Name</th>
+                                <th class="px-6 py-3">Book Title</th>
+                                <th class="px-6 py-3">Issue Date</th>
+                                <th class="px-6 py-3">Status</th>
+                            </tr>
+                        </thead>
+                        <tbody class="text-gray-700 text-sm divide-y divide-gray-100">
+                            <tr>
+                                <td class="px-6 py-4 font-medium">Anand Kumar</td>
+                                <td class="px-6 py-4 text-gray-600">Introduction to Algorithms</td>
+                                <td class="px-6 py-4">12 July 2026</td>
+                                <td class="px-6 py-4"><span class="px-2 py-1 bg-amber-100 text-amber-800 text-xs font-semibold rounded-full">Borrowed</span></td>
+                            </tr>
+                            <tr>
+                                <td class="px-6 py-4 font-medium">Priya Sharma</td>
+                                <td class="px-6 py-4 text-gray-600">The Lean Startup</td>
+                                <td class="px-6 py-4">10 July 2026</td>
+                                <td class="px-6 py-4"><span class="px-2 py-1 bg-emerald-100 text-emerald-800 text-xs font-semibold rounded-full">Returned</span></td>
+                            </tr>
+                            <tr>
+                                <td class="px-6 py-4 font-medium">Vijay Logan</td>
+                                <td class="px-6 py-4 text-gray-600">Atomic Habits</td>
+                                <td class="px-6 py-4">08 July 2026</td>
+                                <td class="px-6 py-4"><span class="px-2 py-1 bg-rose-100 text-rose-800 text-xs font-semibold rounded-full">Overdue</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <!-- JAVASCRIPT FOR CHARTS -->
+    <script>
+        // 1. Weekly Circulation Chart (Line Chart)
+        const ctx1 = document.getElementById('circulationChart').getContext('2d');
+        new Chart(ctx1, {
+            type: 'line',
+            data: {
+                labels: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'],
+                datasets: [{
+                    label: 'Books Issued',
+                    data: [65, 85, 120, 95, 142, 45],
+                    borderColor: '#10b981',
+                    backgroundColor: 'rgba(16, 185, 129, 0.1)',
+                    fill: true,
+                    tension: 0.3
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false
+            }
+        });
+
+        // 2. Genre Chart (Doughnut/Pie Chart)
+        const ctx2 = document.getElementById('genreChart').getContext('2d');
+        new Chart(ctx2, {
+            type: 'doughnut',
+            data: {
+                labels: ['Technology', 'Fiction', 'Management', 'History'],
+                datasets: [{
+                    data: [40, 25, 20, 15],
+                    backgroundColor: ['#3b82f6', '#ec4899', '#f59e0b', '#10b981']
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false
+            }
+        });
+    </script>
+</body>
+</html>

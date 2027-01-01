@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Most Borrowed Books</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body class="bg-gray-100 font-sans flex h-screen overflow-hidden">
+
+    <!-- SIDEBAR -->
+    <div class="w-64 bg-slate-800 text-white flex flex-col justify-between hidden md:flex">
+        <div>
+            <div class="p-5 text-xl font-bold border-b border-slate-700 flex items-center gap-3">
+                <i class="fa-solid fa-book-open text-emerald-400"></i>
+                <span>LibAnalytics</span>
+            </div>
+            <nav class="p-4 space-y-2">
+                <a href="index.html" class="flex items-center gap-3 px-4 py-3 text-gray-300 hover:bg-slate-700 rounded-lg hover:text-white transition">
+                    <i class="fa-solid fa-chart-pie w-5"></i> Dashboard
+                </a>
+                <a href="books.html" class="flex items-center gap-3 px-4 py-3 bg-emerald-600 rounded-lg text-white font-medium">
+                    <i class="fa-solid fa-book w-5"></i> Most Borrowed
+                </a>
+                <a href="students.html" class="flex items-center gap-3 px-4 py-3 text-gray-300 hover:bg-slate-700 rounded-lg hover:text-white transition">
+                    <i class="fa-solid fa-graduation-cap w-5"></i> Student Trends
+                </a>
+                <a href="fines.html" class="flex items-center gap-3 px-4 py-3 text-gray-300 hover:bg-slate-700 rounded-lg hover:text-white transition">
+                    <i class="fa-solid fa-receipt w-5"></i> Fine Collection
+                </a>
+                <a href="categories.html" class="flex items-center gap-3 px-4 py-3 text-gray-300 hover:bg-slate-700 rounded-lg hover:text-white transition">
+                    <i class="fa-solid fa-tags w-5"></i> Categories
+                </a>
+            </nav>
+        </div>
+        <div class="p-4 border-t border-slate-700 text-sm text-gray-400 text-center">&copy; 2026 Library Admin</div>
+    </div>
+
+    <!-- MAIN CONTENT -->
+    <div class="flex-1 flex flex-col overflow-y-auto">
+        <header class="bg-white shadow-sm px-6 py-4 flex justify-between items-center">
+            <h1 class="text-2xl font-bold text-gray-800">Most Borrowed Books</h1>
+        </header>
+
+        <main class="p-6 space-y-6">
+            <!-- Chart Analytics -->
+            <div class="bg-white p-6 rounded-xl shadow-xs border border-gray-200">
+                <h3 class="text-lg font-bold text-gray-800 mb-4">Top 5 Most Issued Books (This Month)</h3>
+                <div class="h-64"><canvas id="booksChart"></canvas></div>
+            </div>
+
+            <!-- Books Table -->
+            <div class="bg-white rounded-xl shadow-xs border border-gray-200 overflow-hidden">
+                <table class="w-full text-left border-collapse">
+                    <thead>
+                        <tr class="bg-gray-50 text-gray-600 text-sm font-semibold uppercase border-b border-gray-200">
+                            <th class="px-6 py-3">Book Title</th>
+                            <th class="px-6 py-3">Author</th>
+                            <th class="px-6 py-3">Times Borrowed</th>
+                            <th class="px-6 py-3">Current Stock</th>
+                        </tr>
+                    </thead>
+                    <tbody class="text-gray-700 text-sm divide-y divide-gray-100">
+                        <tr>
+                            <td class="px-6 py-4 font-medium">Introduction to Algorithms</td>
+                            <td class="px-6 py-4">Thomas H. Cormen</td>
+                            <td class="px-6 py-4 font-bold text-emerald-600">145 times</td>
+                            <td class="px-6 py-4">12 / 15 Available</td>
+                        </tr>
+                        <tr>
+                            <td class="px-6 py-4 font-medium">Atomic Habits</td>
+                            <td class="px-6 py-4">James Clear</td>
+                            <td class="px-6 py-4 font-bold text-emerald-600">120 times</td>
+                            <td class="px-6 py-4">2 / 10 Available</td>
+                        </tr>
+                        <tr>
+                            <td class="px-6 py-4 font-medium">Python Crash Course</td>
+                            <td class="px-6 py-4">Eric Matthes</td>
+                            <td class="px-6 py-4 font-bold text-emerald-600">98 times</td>
+                            <td class="px-6 py-4">5 / 8 Available</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        const ctx = document.getElementById('booksChart').getContext('2d');
+        new Chart(ctx, {
+            type: 'bar',
+            data: {
+                labels: ['Algorithms', 'Atomic Habits', 'Python', 'The Lean Startup', 'Cybersecurity 101'],
+                datasets: [{
+                    label: 'Times Issued',
+                    data: [145, 120, 98, 85, 74],
+                    backgroundColor: '#3b82f6'
+                }]
+            },
+            options: { responsive: true, maintainAspectRatio: false }
+        });
+    </script>
+</body>
+</html>
